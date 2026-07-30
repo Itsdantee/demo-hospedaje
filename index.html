@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" id="meta-desc" content="Hotel de lujo en San Luis." />
+  <meta name="robots" content="index, follow" />
+  <meta name="theme-color" content="#C5A880" />
+  <title id="page-title">Hotel — San Luis</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ══════════════════════════════
+       NAVBAR
+       Contenido inyectado por JS desde CONFIG.hotel
+  ══════════════════════════════ -->
+  <header class="navbar" id="navbar" role="banner">
+    <div class="navbar__inner">
+      <a href="#inicio" class="navbar__brand" id="navbar-brand" aria-label="Inicio">Hotel</a>
+
+      <nav class="navbar__links" aria-label="Navegación principal">
+        <a href="#habitaciones" class="nav-link">Habitaciones</a>
+        <a href="#servicios"    class="nav-link">Gastronomía</a>
+        <a href="#servicios"    class="nav-link">Spa & Bienestar</a>
+        <a href="#ubicacion"   class="nav-link">Ubicación</a>
+        <a href="#contacto"    class="nav-link">Contacto</a>
+      </nav>
+
+      <!-- href actualizado por JS -->
+      <a href="#" id="btn-navbar-reserva" class="btn-reservar-nav"
+         target="_blank" rel="noopener noreferrer">
+        Reservar ahora
+      </a>
+    </div>
+  </header>
+
+
+  <main id="inicio">
+
+    <!-- ══════════════════════════════
+         HERO — 100dvh
+         Para agregar foto de fondo:
+         En style.css en .hero, agregar:
+           background-image: url('img/hero.jpg');
+    ══════════════════════════════ -->
+    <section class="hero" aria-labelledby="hero-titulo">
+      <div class="hero__overlay" aria-hidden="true"></div>
+      <div class="hero__content">
+        <p class="hero__eyebrow hero-anim" data-delay="0" id="hero-eyebrow">San Luis, Argentina</p>
+        <h1 class="hero__titulo hero-anim" data-delay="1" id="hero-titulo">
+          Lujo y naturaleza<br />en el corazón de<br /><em id="hero-lugar">San Luis</em>
+        </h1>
+        <p class="hero__sub hero-anim" data-delay="2" id="hero-sub">
+          Una experiencia única de confort y exclusividad.
+        </p>
+        <div class="hero__actions hero-anim" data-delay="3">
+          <a href="#habitaciones" class="btn-primary">Explorar habitaciones</a>
+          <a href="#contacto" class="btn-ghost">Contacto comercial</a>
+        </div>
+      </div>
+      <!-- Scroll hint -->
+      <div class="hero__scroll" aria-hidden="true">
+        <span class="hero__scroll-line"></span>
+      </div>
+    </section>
+
+
+    <!-- ══════════════════════════════
+         HABITACIONES — sección principal
+         Cards inyectadas por JS desde CONFIG.habitaciones
+    ══════════════════════════════ -->
+    <section class="habitaciones" id="habitaciones" aria-labelledby="hab-heading">
+      <div class="habitaciones__inner">
+        <div class="habitaciones__header">
+          <p class="eyebrow reveal">Nuestras categorías</p>
+          <h2 class="section-title reveal" data-delay="1" id="hab-heading">Habitaciones & Suites</h2>
+          <p class="habitaciones__sub reveal" data-delay="2">
+            Cada espacio diseñado para ofrecerte el máximo confort y privacidad.
+          </p>
+        </div>
+        <!-- Cards generadas dinámicamente por JS -->
+        <div class="habitaciones-grid" id="habitaciones-grid"></div>
+      </div>
+    </section>
+
+
+    <!-- ══════════════════════════════
+         SERVICIOS & AMENIDADES
+         Items inyectados por JS desde CONFIG.servicios
+    ══════════════════════════════ -->
+    <section class="servicios" id="servicios" aria-labelledby="ser-heading">
+      <div class="servicios__inner">
+        <div class="servicios__header">
+          <p class="eyebrow reveal">Todo incluido</p>
+          <h2 class="section-title reveal" data-delay="1" id="ser-heading">Servicios & Amenidades</h2>
+        </div>
+        <!-- Grid inyectado por JS -->
+        <div class="servicios-grid" id="servicios-grid"></div>
+      </div>
+    </section>
+
+
+    <!-- ══════════════════════════════
+         GALERÍA
+         Items inyectados por JS desde CONFIG.galeria
+    ══════════════════════════════ -->
+    <section class="galeria" id="galeria" aria-labelledby="gal-heading">
+      <div class="galeria__inner">
+        <div class="galeria__header">
+          <p class="eyebrow reveal">Nuestras instalaciones</p>
+          <h2 class="section-title reveal" data-delay="1" id="gal-heading">Galería</h2>
+        </div>
+        <!-- Grid masonry inyectado por JS -->
+        <div class="galeria-grid" id="galeria-grid"></div>
+      </div>
+    </section>
+
+
+    <!-- ══════════════════════════════
+         UBICACIÓN
+    ══════════════════════════════ -->
+    <section class="ubicacion" id="ubicacion" aria-labelledby="ubi-heading">
+      <div class="ubicacion__inner">
+
+        <div class="ubicacion__info">
+          <p class="eyebrow reveal">Cómo llegar</p>
+          <h2 class="section-title reveal" data-delay="1" id="ubi-heading">Ubicación</h2>
+
+          <ul class="distancias-lista reveal" data-delay="2" id="distancias-lista">
+            <!-- Items inyectados por JS -->
+          </ul>
+
+          <div class="checktimes reveal" data-delay="3">
+            <div class="checktime">
+              <span class="checktime__label">Check-in</span>
+              <span class="checktime__hora" id="checkin-hora">15:00 hs</span>
+            </div>
+            <div class="checktime">
+              <span class="checktime__label">Check-out</span>
+              <span class="checktime__hora" id="checkout-hora">11:00 hs</span>
+            </div>
+          </div>
+
+          <p class="transfer-info reveal" data-delay="4" id="transfer-info"></p>
+        </div>
+
+        <div class="ubicacion__mapa reveal" data-delay="2">
+          <!--
+            MAPA REAL:
+            Google Maps → buscar dirección → Compartir → Insertar un mapa
+            → copiar el src del iframe y reemplazarlo aquí abajo.
+          -->
+          <iframe
+            id="mapa-iframe"
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3374.2!2d-66.3360!3d-33.2955!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMzPCsDE3JzQ0LjgiUyA2NsKwMjAnMTAuMCJX!5e0!3m2!1ses!2sar!4v1"
+            width="100%" height="100%"
+            style="border:0;" allowfullscreen="" loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            title="Ubicación del hotel">
+          </iframe>
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- ══════════════════════════════
+         CONTACTO
+         Contenido inyectado por JS desde CONFIG.contacto
+    ══════════════════════════════ -->
+    <section class="contacto" id="contacto" aria-labelledby="con-heading">
+      <div class="contacto__inner">
+        <div class="contacto__header">
+          <p class="eyebrow eyebrow--light reveal">Estamos para atenderte</p>
+          <h2 class="section-title section-title--light reveal" data-delay="1" id="con-heading">
+            Contacto
+          </h2>
+        </div>
+        <!-- Items inyectados por JS -->
+        <div class="contacto-cards" id="contacto-cards"></div>
+        <!-- CTA principal -->
+        <a href="#" id="btn-contacto-wa" class="btn-wa-contacto reveal" data-delay="3"
+           target="_blank" rel="noopener noreferrer">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/>
+            <path d="M12 0C5.373 0 0 5.373 0 12c0 2.123.555 4.116 1.527 5.845L0 24l6.335-1.507A11.945 11.945 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.818 9.818 0 01-5.006-1.374l-.36-.214-3.727.977.995-3.635-.235-.374A9.818 9.818 0 1121.818 12 9.818 9.818 0 0112 21.818z"/>
+          </svg>
+          Reservas por WhatsApp
+        </a>
+      </div>
+    </section>
+
+  </main>
+
+
+  <!-- ══════════════════════════════
+       FOOTER
+  ══════════════════════════════ -->
+  <footer class="footer" role="contentinfo">
+    <div class="footer__inner">
+      <a href="#inicio" class="footer__brand" id="footer-brand">Hotel</a>
+      <nav class="footer__nav" aria-label="Footer">
+        <a href="#habitaciones">Habitaciones</a>
+        <a href="#servicios">Servicios</a>
+        <a href="#galeria">Galería</a>
+        <a href="#ubicacion">Ubicación</a>
+        <a href="#contacto">Contacto</a>
+      </nav>
+      <p class="footer__direccion" id="footer-direccion"></p>
+      <p class="footer__copy">
+        © <span id="footer-year"></span> <span id="footer-nombre-copy"></span> · Todos los derechos reservados
+      </p>
+    </div>
+  </footer>
+
+
+  <!-- ══════════════════════════════
+       FAB WhatsApp
+  ══════════════════════════════ -->
+  <a class="fab-wa" id="fab-wa" href="#"
+     target="_blank" rel="noopener noreferrer"
+     aria-label="Contactar por WhatsApp">
+    <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/>
+      <path d="M12 0C5.373 0 0 5.373 0 12c0 2.123.555 4.116 1.527 5.845L0 24l6.335-1.507A11.945 11.945 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.818 9.818 0 01-5.006-1.374l-.36-.214-3.727.977.995-3.635-.235-.374A9.818 9.818 0 1121.818 12 9.818 9.818 0 0112 21.818z"/>
+    </svg>
+    <span class="fab-wa__pulse" aria-hidden="true"></span>
+  </a>
+
+  <script src="script.js"></script>
+</body>
+</html>
